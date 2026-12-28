@@ -403,7 +403,6 @@ variables:
     }}'
   controller_id: !input controller_device
 mode: restart
-max_exceeded: silent
 triggers:
 - trigger: event
   event_type:

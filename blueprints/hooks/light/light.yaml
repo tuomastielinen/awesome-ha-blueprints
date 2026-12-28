@@ -421,7 +421,6 @@ variables:
   step_short: '{{ (max_brightness-min_brightness)/brightness_steps_short }}'
   step_long: '{{ (max_brightness-min_brightness)/brightness_steps_long }}'
 mode: restart
-max_exceeded: silent
 triggers:
 - trigger: event
   event_type: ahb_controller_event
