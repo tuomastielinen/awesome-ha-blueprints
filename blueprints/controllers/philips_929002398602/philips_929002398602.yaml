@@ -23,7 +23,7 @@ blueprint:
     ## More Info
 
 
-    Version 2025.04.19
+    Version 2026.12.31
 
     [Changelog](https://epmatt.github.io/awesome-ha-blueprints/docs/blueprints/controllers/philips_929002398602/#changelog)
 
@@ -350,13 +350,15 @@ variables:
       button_off_release:
       - off_long_release
       button_up_short:
-      - up_press
+      # Sent on every click; up_press is replaced by multi-press events on rapid clicks
+      - up_press_release
       button_up_long:
       - up_hold
       button_up_release:
       - up_long_release
       button_down_short:
-      - down_press
+      # Sent on every click; down_press is replaced by multi-press events on rapid clicks
+      - down_press_release
       button_down_long:
       - down_hold
       button_down_release:
