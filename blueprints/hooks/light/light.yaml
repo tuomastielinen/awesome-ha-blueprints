@@ -9,7 +9,7 @@ blueprint:
     a set of actions when interacting with them.\nThey expose an abstract interface
     used by Hooks to create controller-based automations.\n\nA list of controllers
     supported by this hook is available [here](https://epmatt.github.io/awesome-ha-blueprints/docs/blueprints/hooks/light#supported-controllers).\n\n##
-    More Info\n\nℹ️ Version 2025.03.29\n\U0001F4DD [Changelog](https://epmatt.github.io/awesome-ha-blueprints/docs/blueprints/hooks/light/#changelog)\n\U0001F4D5
+    More Info\n\nℹ️ Version 2026.12.31\n\U0001F4DD [Changelog](https://epmatt.github.io/awesome-ha-blueprints/docs/blueprints/hooks/light/#changelog)\n\U0001F4D5
     Full documentation regarding this blueprint is available [here](https://epmatt.github.io/awesome-ha-blueprints/docs/blueprints/hooks/light).\n\n\U0001F680
     This blueprint is part of the **[Awesome HA Blueprints](https://epmatt.github.io/awesome-ha-blueprints)
     project**. Please consider **[leaving a star on GitHub](https://github.com/EPMatt/awesome-ha-blueprints)**!
@@ -620,7 +620,8 @@ actions:
       - conditions: '{{ light_color_mode_id == "color_temp" }}'
         sequence:
         - repeat:
-            while: '{{ true }}'
+            # Lopetetaan ääriarvoon; enimmäismäärä kattaa kadonneen vapautusviestin
+            while: '{{ repeat.index <= 40 and (state_attr(light,"color_temp_kelvin") is none or state_attr(light,"color_temp_kelvin") > state_attr(light,"min_color_temp_kelvin") * 1.01) }}'
             sequence:
             - action: light.turn_on
               data:
@@ -633,7 +634,8 @@ actions:
       - conditions: '{{ light_color_mode_id == "hs_color" }}'
         sequence:
         - repeat:
-            while: '{{ true }}'
+            # Kaksi värikierrosta; enimmäismäärä kattaa kadonneen vapautusviestin
+            while: '{{ repeat.index <= 48 }}'
             sequence:
             - action: light.turn_on
               data:
@@ -650,7 +652,8 @@ actions:
       - conditions: '{{ light_color_mode_id == "color_temp" }}'
         sequence:
         - repeat:
-            while: '{{ true }}'
+            # Lopetetaan ääriarvoon; enimmäismäärä kattaa kadonneen vapautusviestin
+            while: '{{ repeat.index <= 40 and (state_attr(light,"color_temp_kelvin") is none or state_attr(light,"color_temp_kelvin") < state_attr(light,"max_color_temp_kelvin") * 0.99) }}'
             sequence:
             - action: light.turn_on
               data:
@@ -663,7 +666,8 @@ actions:
       - conditions: '{{ light_color_mode_id == "hs_color" }}'
         sequence:
         - repeat:
-            while: '{{ true }}'
+            # Kaksi värikierrosta; enimmäismäärä kattaa kadonneen vapautusviestin
+            while: '{{ repeat.index <= 48 }}'
             sequence:
             - action: light.turn_on
               data:
